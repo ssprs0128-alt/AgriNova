@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>History</title>
+
+    <style>
+
+        body{
+            background:black;
+            color:white;
+            font-family:Arial;
+        }
+
+        .box{
+            width:700px;
+            margin:auto;
+            margin-top:50px;
+            background:#1e1e1e;
+            padding:30px;
+            border-radius:15px;
+            border:2px solid green;
+        }
+
+        .item{
+            background:#333;
+            margin:10px;
+            padding:15px;
+            border-radius:10px;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<div class="box">
+
+    <h1>Detection History</h1>
+
+    {% if history|length == 0 %}
+
+        <h3>No History Available</h3>
+
+    {% else %}
+
+        {% for item in history %}
+
+            <div class="item">
+
+                <h3>{{ item.disease }}</h3>
+
+                <p>{{ item.pesticide }}</p>
+
+            </div>
+
+        {% endfor %}
+
+    {% endif %}
+
+</div>
+
+</body>
+</html>

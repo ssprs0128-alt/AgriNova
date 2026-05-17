@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Result</title>
+
+    <style>
+
+        body{
+            background:black;
+            color:white;
+            font-family:Arial;
+            text-align:center;
+        }
+
+        .box{
+            width:600px;
+            margin:auto;
+            margin-top:40px;
+            background:#1e1e1e;
+            padding:30px;
+            border-radius:15px;
+            border:2px solid green;
+        }
+
+        img{
+            width:300px;
+            border-radius:10px;
+        }
+
+        .shop{
+            background:#333;
+            padding:10px;
+            margin:10px;
+            border-radius:8px;
+        }
+
+        a{
+            color:#00ff88;
+            text-decoration:none;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<div class="box">
+
+    <h1>Disease Detection Result</h1>
+
+    <img src="/{{ image_path }}">
+
+    <h2>{{ disease }}</h2>
+
+    <h3>Pesticide:</h3>
+
+    <p>{{ pesticide }}</p>
+
+    <h3>Why this pesticide?</h3>
+
+    <p>{{ reason }}</p>
+
+    <h3>Nearby Pesticide Shops</h3>
+
+    {% for shop in shops %}
+        <div class="shop">
+            {{ shop }}
+        </div>
+    {% endfor %}
+
+    <br>
+
+    <a href="/">Go Back</a>
+
+</div>
+
+</body>
+</html>

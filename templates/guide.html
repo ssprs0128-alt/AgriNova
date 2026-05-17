@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<title>Pesticide Guide</title>
+
+<style>
+
+body{
+    background:black;
+    color:white;
+    font-family:Arial;
+}
+
+.box{
+    width:800px;
+    margin:auto;
+    margin-top:40px;
+    background:#1e1e1e;
+    padding:30px;
+    border-radius:15px;
+    border:2px solid green;
+}
+
+.card{
+    background:#333;
+    margin:15px;
+    padding:20px;
+    border-radius:10px;
+}
+
+select{
+    padding:10px;
+    border-radius:8px;
+}
+
+button{
+    padding:10px 20px;
+    background:green;
+    color:white;
+    border:none;
+    border-radius:8px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="box">
+
+<h1>Pesticide Guide</h1>
+
+<form method="GET" action="/guide">
+
+<select name="lang">
+
+<option value="english">English</option>
+
+<option value="hindi">Hindi</option>
+
+<option value="kannada">Kannada</option>
+
+</select>
+
+<button type="submit">Change Language</button>
+
+</form>
+
+<br>
+
+{% for disease, info in diseases.items() %}
+
+<div class="card">
+
+<h2>{{ disease }}</h2>
+
+<p>
+
+<b>
+
+{% if language == "hindi" %}
+कीटनाशक:
+{% elif language == "kannada" %}
+ಕೀಟನಾಶಕ:
+{% else %}
+Pesticide:
+{% endif %}
+
+</b>
+
+{{ info[language].pesticide }}
+
+</p>
+
+<p>
+
+<b>
+
+{% if language == "hindi" %}
+कारण:
+{% elif language == "kannada" %}
+ಕಾರಣ:
+{% else %}
+Reason:
+{% endif %}
+
+</b>
+
+{{ info[language].reason }}
+
+</p>
+
+</div>
+
+{% endfor %}
+
+</div>
+
+</body>
+</html>
